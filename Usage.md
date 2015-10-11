@@ -95,3 +95,9 @@ This is a step by step guide on how to implement the filter service.
         	return $queryBuilder;
     	}
 	} 
+
+### Front End
+##### To include the javascript filter library import the following script in your page.
+
+	{{ HTML::script('packages/bendani/php-common/filter-service/filters.min.js') }}
+
