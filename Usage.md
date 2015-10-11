@@ -1,7 +1,7 @@
 This is a step by step guide on how to implement the filter service.
 
 - [FilterManager](#filtermanager)
-- [Wizard](#wizard)
+- [FilterHandler](#filterhandler)
 - [Controller](#stepcontroller)
 - [Routes](#routes)
 - [View](#view)
@@ -35,3 +35,48 @@ This is a step by step guide on how to implement the filter service.
         		parent::__construct($filters);
     		}
 	}
+
+### FilterHandler
+##### Every filter you want to create should extend the FilterHandler. I will explain the different types of FilterHandlers below. But for now let us just create a simple TextFilterHandler. For example filtering by title of book.
+
+	<?php
+
+	use Bendani\PhpCommon\FilterService\Model\FilterHandler;
+
+	class BookTitleFilterHandler implements FilterHandler
+	{
+    	public function handleFilter($queryBuilder, $value, $operator)
+    	{
+        	return $queryBuilder->where("book.title", "LIKE", '%'.$value.'%');
+    	}
+
+    	public function getFilterId()
+    	{
+        	return "book-title";
+    	}
+
+    	public function getType()
+    	{
+        	return "text";
+    	}
+
+    	public function getField()
+    	{	
+        	return "Titel boek";
+    	}
+
+    	public function getSupportedOperators()
+    	{
+        	return array("="=>FilterOperator::EQUALS);
+    	}
+
+    	public function getGroup()
+    	{
+        	return "book";
+    	}
+
+    	public function joinQuery($queryBuilder)
+    	{
+        	return $queryBuilder;
+    	}
+	} 
