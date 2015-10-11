@@ -97,7 +97,8 @@ This is a step by step guide on how to implement the filter service.
 	} 
 
 ### Front End
-##### To include the javascript filter library import the following script in your page.
+##### To include the javascript filter library and the css import the following scripts into your page.
 
 	{{ HTML::script('packages/bendani/php-common/filter-service/filters.min.js') }}
+	{{ HTML::style('packages/bendani/php-common/filter-service/filters.min.css') }}
 
