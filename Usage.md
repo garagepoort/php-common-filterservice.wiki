@@ -8,7 +8,7 @@ This is a step by step guide on how to implement the filter service.
 
 ### FilterManager
 ##### All filterhandlers that you create are managed by a filtermanager. You should create your own FilterManager by extending Bendani\PhpCommon\FilterService\Model\FilterManager. All the FilterHandlers that should be managed are given to the constructor in an array.
-
+ 
 	<?php
 
 	use Bendani\PhpCommon\FilterService\Model\FilterManager;
@@ -36,9 +36,14 @@ This is a step by step guide on how to implement the filter service.
     		}
 	}
 
+##### If you want to execute a filter on an eloquent builder simple call the handle method of the FilterManager.
+
+	$books = $this->bookFilterManager->handle($filter['id'], $books, $filter['value'], $filter['operator'])
+
 ### FilterHandler
 ##### Every filter you want to create should extend the FilterHandler. I will explain the different types of FilterHandlers below. But for now let us just create a simple TextFilterHandler. For example filtering by title of book.
 
+##### The filter mechanisme is constructed by using the eloquent 
 	<?php
 
 	use Bendani\PhpCommon\FilterService\Model\FilterHandler;
