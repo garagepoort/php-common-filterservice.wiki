@@ -52,6 +52,8 @@ This is a step by step guide on how to implement the filter service.
 - getGroup() -> you can group filters. This can be handy if you have many filters and you want to show them to the user in a clean way.
 - joinQuery() -> if your filter has to join to a specific table this can be done here. By doing the join in the filter this will improve performance when the filter is not used. 
 	
+
+
 	<?php
 
 	use Bendani\PhpCommon\FilterService\Model\FilterHandler;
