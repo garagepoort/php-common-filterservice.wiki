@@ -49,7 +49,7 @@ This is a step by step guide on how to implement the filter service.
 - getType() -> returns the type of the filter. Will go more in depth below.
 - getField() -> returns the translation that should be shown to the user.
 - getSupportedOperators() -> returns all operators that this filter can handle.
-- getGroup() -> you can group filters. This can be handy if you have many filters and you want to show them to the user in a clean way.
+- getGroup() -> you can group filters. This can be handy if you have many filters and you want to show them to the user in a clean way. **If you return more then one operator. The user will be able to choose from a dropdown the desired operator. If only one is returned the user will not see this dropdown**
 - joinQuery() -> if your filter has to join to a specific table this can be done here. By doing the join in the filter this will improve performance when the filter is not used. 
 
 ##### The code
