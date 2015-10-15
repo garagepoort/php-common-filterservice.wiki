@@ -1,7 +1,7 @@
 ##### This guide will go through the step by step process of installing the filter service
 
-- [Composer](#updatingthecomposer.json)
-- [Public assets](#publicassets)
+- [Composer](#updating_the_composer.json)
+- [Public assets](#public_assets)
 
 #### updating the composer.json
     
